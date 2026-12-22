@@ -38,7 +38,7 @@ const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#
 let cur=1,J;
 const go=n=>{n=Math.max(1,Math.min(J.total,n));$('n').classList.remove('open');$('m').setAttribute('aria-expanded','false');$('seite-'+n).scrollIntoView();show(n)};
 const link=(p,h,c='',st='')=>`<a href="#seite-${p}" data-p="${p}" class="${c}" style="${st}">${h}<span>${p}</span></a>`;
-const toc=()=>{$('r').innerHTML=link(2,'<span>So kannst du mit dem Buch arbeiten</span>')+link(5,'<span>Wegweiser: Was brauchst du gerade?</span>')+J.K.map((k,i)=>link(k[3],`<span>${i+1}&ensp;${esc(k[0])}</span>`,'k',`background:${k[2]};color:${k[1]}`)+k[4].map(s=>link(s[2],`<span>${esc(s[0])}</span>`)).join('')).join('')+link(J.notes,'<span>Meine Notizen</span>','k');mark()};
+const toc=()=>{$('r').innerHTML=link(2,'<span>So kannst du mit dem Buch arbeiten</span>')+link(6,'<span>Wegweiser: Was brauchst du gerade?</span>')+J.K.map((k,i)=>link(k[3],`<span>${i+1}&ensp;${esc(k[0])}</span>`,'k',`background:${k[2]};color:${k[1]}`)+k[4].map(s=>link(s[2],`<span>${esc(s[0])}</span>`)).join('')).join('')+link(J.notes,'<span>Meine Notizen</span>','k');mark()};
 const mark=()=>{let best;for(const a of $('r').querySelectorAll('a')){a.classList.remove('on');if(!$('q').value&&+a.dataset.p<=cur)best=a}if(best&&cur>1){best.classList.add('on');const b=best.getBoundingClientRect(),n=$('n').getBoundingClientRect();if(n.height&&(b.top<n.top||b.bottom>n.bottom))$('n').scrollTop+=b.top-n.top-n.height/2}};
 const show=n=>{cur=n;$('pg').textContent=`Seite ${n} von ${J.total}`;mark()};
 const title=p=>{let t='Arbeitsbuch';for(const k of J.K){if(p>=k[3])t=k[0];for(const s of k[4])if(p>=s[2])t=s[0]}return p>=J.notes?'Meine Notizen':t};
